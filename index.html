@@ -427,9 +427,9 @@
         }
 
         /*
-           Visual system: one neutral foundation and one blue action color keep the
-           configurator readable while the keyboard remains the main visual object.
-           Tokens are kept here because the project intentionally has a single HTML entry point.
+           Основные цвета и размеры собраны в одном месте.
+           Так проще менять внешний вид, а клавиатура остается главным элементом страницы.
+           Стили лежат здесь, потому что у проекта одна HTML-страница.
         */
         :root {
             --ink: #090c12;
@@ -458,7 +458,7 @@
             font-family: 'Manrope', sans-serif;
         }
         .site-shell * { font-family: inherit; }
-        /* Keep the icon font isolated from the interface typeface cascade. */
+        /* Иконки используют свой шрифт, поэтому общий шрифт интерфейса их не затрагивает. */
         .site-shell .fa-solid, .site-shell .fa-regular, .site-shell .fa-brands {
             font-family: "Font Awesome 6 Free" !important;
             font-weight: 900;
@@ -467,7 +467,7 @@
             font-family: 'Space Grotesk', sans-serif;
         }
 
-        /* The header gets a restrained glass surface only after the page has content behind it. */
+        /* Шапка остается легкой и не отвлекает от содержимого страницы. */
         .site-header {
             padding: 22px clamp(24px, 5vw, 72px);
             border-bottom: 1px solid transparent;
@@ -526,7 +526,7 @@
         .preview-area { min-height: 540px; height: min(62vh, 620px); }
         .preview-area::before { content: '3D-ПРЕДПРОСМОТР'; position: absolute; top: 18px; left: 20px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.8px; pointer-events: none; }
         .controls-area { width: min(100%, 410px); padding: 22px; }
-        /* Six equal columns keep all category names visible inside the control panel. */
+        /* Шесть равных колонок помогают показать все названия вкладок целиком. */
         .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-bottom: 20px; padding-bottom: 12px; }
         .tabs span { min-width: 0; overflow: visible; text-overflow: clip; white-space: nowrap; padding: 0 2px 12px; font-size: 10px; letter-spacing: 0; text-align: center; }
         .tabs span.active { color: #dce8ff; border-bottom: 2px solid var(--accent); }
