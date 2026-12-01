@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mink1i Customs - Конфигуратор</title>
-    <!-- Подключаем современный минималистичный шрифт Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Mink1i Customs - Конфигуратор клавиатур</title>
+    <!-- Два шрифта разделяют роли: Space Grotesk для заголовков, Manrope для интерфейса. -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -426,6 +426,141 @@
         
         }
 
+        /*
+           Visual system: one neutral foundation and one blue action color keep the
+           configurator readable while the keyboard remains the main visual object.
+           Tokens are kept here because the project intentionally has a single HTML entry point.
+        */
+        :root {
+            --ink: #090c12;
+            --surface: #111722;
+            --surface-raised: #18202d;
+            --surface-soft: #202a38;
+            --line: rgba(203, 213, 225, 0.14);
+            --line-strong: rgba(203, 213, 225, 0.26);
+            --text: #f8fafc;
+            --muted: #9ba9bc;
+            --accent: #4e8cff;
+            --accent-hover: #70a5ff;
+            --success: #22c55e;
+            --danger: #fb7185;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+        }
+
+        .site-shell {
+            background:
+                radial-gradient(900px 460px at 82% -10%, rgba(78, 140, 255, 0.15), transparent 65%),
+                linear-gradient(145deg, #111722 0%, var(--ink) 58%, #0d121a 100%);
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+        }
+        .site-shell * { font-family: inherit; }
+        /* Keep the icon font isolated from the interface typeface cascade. */
+        .site-shell .fa-solid, .site-shell .fa-regular, .site-shell .fa-brands {
+            font-family: "Font Awesome 6 Free" !important;
+            font-weight: 900;
+        }
+        .site-shell h1, .site-shell h2, .site-shell h3, .site-shell h4, .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* The header gets a restrained glass surface only after the page has content behind it. */
+        .site-header {
+            padding: 22px clamp(24px, 5vw, 72px);
+            border-bottom: 1px solid transparent;
+        }
+        .logo-icon { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
+        .logo-text { letter-spacing: 0.2px; }
+        .logo-text span { color: var(--muted); }
+        nav { gap: clamp(18px, 2.4vw, 36px); }
+        nav a { color: var(--muted); font-size: 12px; letter-spacing: 0.6px; }
+        nav a:hover, nav a.active { color: var(--text); }
+        nav a.active::after {
+            content: '';
+            display: block;
+            width: 18px;
+            height: 2px;
+            margin-top: 7px;
+            background: var(--accent);
+        }
+
+        .btn-outline, .btn-accent {
+            min-height: 44px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+        }
+        .btn-outline { background: rgba(255, 255, 255, 0.03); border-color: var(--line-strong); }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.42); transform: translateY(-1px); }
+        .btn-accent { background: var(--accent); border-color: var(--accent); box-shadow: 0 8px 22px rgba(78, 140, 255, 0.2); }
+        .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-1px); }
+        button:focus-visible, a:focus-visible, .card:focus-visible, .tabs span:focus-visible {
+            outline: 3px solid rgba(112, 165, 255, 0.7);
+            outline-offset: 3px;
+        }
+
+        #main-view { min-height: 100dvh; height: auto; padding: 136px 0 52px; justify-content: flex-start; }
+        .hero { max-width: 1320px; width: 100%; margin: 0 auto; padding: clamp(24px, 6vw, 84px) clamp(24px, 7vw, 96px) 48px; gap: clamp(36px, 7vw, 112px); }
+        .hero-text { max-width: 560px; }
+        .hero-text h1 { font-size: clamp(42px, 5vw, 70px); line-height: 1.02; letter-spacing: 0; margin-bottom: 26px; }
+        .hero-text p { max-width: 490px; color: var(--muted); font-size: 16px; font-weight: 400; margin-bottom: 34px; }
+        .hero-image { width: min(50%, 590px); }
+        .single-hero-img { border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
+        .configurator-section { max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 clamp(24px, 7vw, 96px); }
+        .section-title { color: var(--muted); font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 16px; }
+        .cards-grid { gap: 12px; }
+        .card { width: auto; flex: 1; min-height: 132px; padding: 24px 16px; background: rgba(24, 32, 45, 0.72); border-color: var(--line); border-radius: var(--radius-md); color: inherit; font: inherit; }
+        .card:hover { background: var(--surface-soft); border-color: rgba(112, 165, 255, 0.55); transform: translateY(-3px); }
+        .card i { color: #c8d9ff; margin-bottom: 15px; }
+        .card p { color: var(--muted); }
+
+        .configurator-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
+        .view-title { font-size: 28px; letter-spacing: 0; }
+        .view-subtitle { color: var(--muted); font-size: 14px; margin-top: 6px; }
+        .workspace-grid { gap: 18px; }
+        .visual-stage, .controls-area { border: 1px solid var(--line); border-radius: var(--radius-lg); background: rgba(17, 23, 34, 0.8); box-shadow: var(--shadow); }
+        .preview-area { min-height: 540px; height: min(62vh, 620px); }
+        .preview-area::before { content: '3D-ПРЕДПРОСМОТР'; position: absolute; top: 18px; left: 20px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.8px; pointer-events: none; }
+        .controls-area { width: min(100%, 410px); padding: 22px; }
+        .tabs { gap: 0; margin-bottom: 20px; padding-bottom: 12px; }
+        .tabs span { padding: 0 9px 12px; font-size: 11px; }
+        .tabs span.active { color: #dce8ff; border-bottom: 2px solid var(--accent); }
+        .part-card { border-color: var(--line); background: rgba(255, 255, 255, 0.025); border-radius: var(--radius-sm); }
+        .part-card:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.06); }
+        .part-card.selected { border-color: var(--accent); background: rgba(78, 140, 255, 0.12); }
+        .size-selector { border-color: var(--line); background: rgba(255, 255, 255, 0.04); }
+        .btn-size.active { background: var(--accent); }
+        .price-summary { border-top-color: var(--line); }
+        .price-summary #total-price, #cart-total { font-variant-numeric: tabular-nums; }
+
+        .profile-page, .cart-page, .about-page { max-width: 1200px; margin: 0 auto; }
+        .build-card, .cart-item-card, .cart-summary-column { background: rgba(24, 32, 45, 0.78); border-color: var(--line); border-radius: var(--radius-md); }
+        .build-card:hover, .cart-item-card:hover { border-color: rgba(112, 165, 255, 0.52); }
+        .cart-item-card.selected { background: rgba(78, 140, 255, 0.12); border-color: var(--accent); }
+        .checkout-summary { position: sticky; top: 104px; }
+        .modal-box { background: var(--surface); border-color: var(--line-strong); border-radius: var(--radius-lg); }
+
+        @media (max-width: 768px) {
+            .site-header { padding: 12px 20px; }
+            #main-view { padding-top: 82px; }
+            .hero { padding: 24px 24px 28px; gap: 12px; }
+            .hero-text h1 { font-size: 36px; }
+            .hero-text p { font-size: 15px; }
+            .hero-text .btn-outline, .hero-text .btn-accent { width: 100%; }
+            .card { min-height: 104px; }
+            .configurator-header { align-items: flex-start; flex-direction: column; }
+            .view-title { font-size: 24px; }
+            .preview-area { min-height: 330px; height: 44vh !important; }
+            .checkout-summary { position: static; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+        }
     </style>
 
     <!-- Карта импортов для 3D-моделей -->
@@ -438,10 +573,10 @@
       }
     </script>
 </head>
-<body>
+<body class="site-shell">
 
     <!-- ШАПКА -->
-    <header id="main-header">
+    <header id="main-header" class="site-header">
         <!-- Кнопка мобильного меню (слева) -->
         <i class="fa-solid fa-bars" id="mobile-menu-btn" onclick="toggleMobileMenu()" style="display: none; font-size: 24px; color: #f8fafc; cursor: pointer;"></i>
         
@@ -477,9 +612,9 @@
     <main id="main-view">
         <section class="hero">
             <div class="hero-text">
-                <h1>СОЗДАЙ СВОЙ<br>ИДЕАЛЬНЫЙ ТАЙПИНГ</h1>
-                <p>Эксклюзивные компоненты и безграничные возможности для сборки клавиатуры твоей мечты прямо в браузере.</p>
-                <button class="btn-outline" onclick="startConfigurator()">Начать сборку</button>
+                <h1>Собери клавиатуру<br>под свой стиль</h1>
+                <p>Настраивайте корпус, свитчи, кейкапы и детали сборки в интерактивном 3D-просмотре.</p>
+                <button class="btn-accent" onclick="startConfigurator()">Открыть конструктор</button>
             </div>
             <div class="hero-image">
                 <img src="images/hero-keyboard.jpg" alt="Custom Keyboard" class="single-hero-img">
@@ -489,19 +624,22 @@
         <section class="configurator-section">
             <h2 class="section-title">Конструктор</h2>
             <div class="cards-grid">
-                <div class="card" onclick="startConfigurator()"><i class="fa-solid fa-keyboard"></i><h3>Корпус</h3></div>
-                <div class="card" onclick="startConfigurator()"><i class="fa-solid fa-microchip"></i><h3>Свитчи</h3></div>
-                <div class="card" onclick="startConfigurator()"><i class="fa-solid fa-border-all"></i><h3>Кейкапы</h3></div>
-                <div class="card" onclick="startConfigurator()"><i class="fa-solid fa-palette"></i><h3>Расцветка</h3></div>
-                <div class="card" onclick="startConfigurator()"><i class="fa-solid fa-wrench"></i><h3>Моддинг</h3></div>
+                <button type="button" class="card" onclick="startConfigurator()"><i class="fa-solid fa-keyboard"></i><h3>Корпус</h3><p>Основа сборки</p></button>
+                <button type="button" class="card" onclick="startConfigurator()"><i class="fa-solid fa-microchip"></i><h3>Свитчи</h3><p>Ощущение печати</p></button>
+                <button type="button" class="card" onclick="startConfigurator()"><i class="fa-solid fa-border-all"></i><h3>Кейкапы</h3><p>Форма и материал</p></button>
+                <button type="button" class="card" onclick="startConfigurator()"><i class="fa-solid fa-palette"></i><h3>Расцветка</h3><p>Ваш акцент</p></button>
+                <button type="button" class="card" onclick="startConfigurator()"><i class="fa-solid fa-wrench"></i><h3>Моддинг</h3><p>Финальная настройка</p></button>
             </div>
         </section>
     </main>
 
     <!-- РАБОЧАЯ ЗОНА -->
     <div id="workspace" style="display: none; padding: 120px 10% 40px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <h2 style="color: #f8fafc; font-size: 22px; font-weight: 600;">Режим сборки</h2>
+        <div class="configurator-header">
+            <div>
+                <h2 class="view-title">Режим сборки</h2>
+                <p class="view-subtitle">Выберите компоненты и оцените результат в 3D.</p>
+            </div>
             
             <!-- Блок выбора размера -->
             <div class="size-selector">
@@ -513,7 +651,7 @@
         </div>
         
         <div class="workspace-grid">
-            <div class="preview-area" id="preview-container">
+            <div class="preview-area visual-stage" id="preview-container">
                 <!-- Сюда script.js вставит 3D сцену -->
             </div>
             <div class="controls-area">
@@ -537,8 +675,8 @@
                     
                     <!-- КИСТЬ / ЛАСТИК -->
                     <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-                        <button id="tool-brush" class="btn-accent" style="flex: 1; padding: 10px; font-size: 12px;" onclick="setCustomTool('brush')">🖌 Кисть</button>
-                        <button id="tool-eraser" class="btn-outline" style="flex: 1; padding: 10px; font-size: 12px;" onclick="setCustomTool('eraser')">🧼 Ластик</button>
+                        <button id="tool-brush" class="btn-accent" style="flex: 1; padding: 10px; font-size: 12px;" onclick="setCustomTool('brush')"><i class="fa-solid fa-paintbrush"></i> Кисть</button>
+                        <button id="tool-eraser" class="btn-outline" style="flex: 1; padding: 10px; font-size: 12px;" onclick="setCustomTool('eraser')"><i class="fa-solid fa-eraser"></i> Ластик</button>
                     </div>
                     
                     <label style="color: #e2e8f0; font-size: 13px; margin-bottom: 8px;">Цвет кисти:</label>
@@ -580,7 +718,7 @@
     </div>
 
     <!-- ПРОФИЛЬ -->
-    <div id="profile-view">
+    <div id="profile-view" class="profile-page">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
             <h2 style="color: #f8fafc; font-size: 24px; font-weight: 600;">ПРОФИЛЬ: <span id="profile-username" style="color: #94a3b8; font-weight: 400;"></span></h2>
         </div>
@@ -593,7 +731,7 @@
     </div>
 
     <!--КОРЗИНА -->
-    <div id="cart-view" style="display: none; max-width: 1100px; margin: 0 auto; padding: 120px 20px 60px; color: white; width: 100%;">
+    <div id="cart-view" class="cart-page" style="display: none; max-width: 1100px; margin: 0 auto; padding: 120px 20px 60px; color: white; width: 100%;">
         <h2 style="font-size: 28px; margin-bottom: 30px; font-weight: 600;">Ваша корзина</h2>
         
         <div class="cart-layout">
@@ -601,7 +739,7 @@
                 <!-- Товары -->
             </div>
             
-            <div class="cart-summary-column">
+            <div class="cart-summary-column checkout-summary">
                 <h3 style="font-size: 18px; color: #f8fafc; margin-bottom: 20px; font-weight: 500;">Детали заказа</h3>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: #94a3b8; font-size: 13px;">
                     <span>Выбрано товаров:</span>
@@ -617,7 +755,7 @@
     </div>
 
     <!-- О НАС -->
-    <div id="about-view" style="display: none; padding: 140px 10% 60px; max-width: 1000px; margin: 0 auto;">
+    <div id="about-view" class="about-page" style="display: none; padding: 140px 10% 60px; max-width: 1000px; margin: 0 auto;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
             <h2 style="color: #f8fafc; font-size: 28px; font-weight: 600; letter-spacing: -0.5px;">О ПРОЕКТЕ MINK1I CUSTOMS</h2>
         </div>
@@ -661,7 +799,8 @@
         let currentBuild = { frame: null, case: null, pcb: null, switches: null, keycap: null };
         let currentSize = '100%'; 
         let currentCategory = 'frames'; 
-        let profileBuilds = []; // ПЕРЕМЕННАЯ ДЛЯ ХРАНЕНИЯ СБОРОК ИЗ БАЗЫ
+        // Кэш профиля нужен, чтобы повторно открыть или добавить сборку в корзину без нового запроса.
+        let profileBuilds = [];
 
         // Управление меню
         function toggleMobileMenu() {
@@ -1049,7 +1188,11 @@
             }, 800); 
         }
 
-        // применяет текущие цвета ко всей 3D-модели
+        /*
+           Применяем выбранные материалы после загрузки модели и после смены детали.
+           Материал клонируется перед изменением: в GLTF несколько объектов могут ссылаться
+           на один экземпляр, и без клонирования перекрасится больше деталей, чем выбрал пользователь.
+        */
         
         window.applyCurrentColors = function() {
             if (!window.keyboardModel) return;
@@ -1142,7 +1285,7 @@
             document.getElementById('tool-eraser').className = tool === 'eraser' ? 'btn-accent' : 'btn-outline';
         }
 
-        // ОДИНАРНЫЙ КЛИК
+        // Одинарный клик назначает активный материал, а двойной всегда работает как быстрый ластик.
         window.addEventListener('meshClicked', (e) => {
             const mesh = e.detail;
             if (currentCategory !== 'custom') return;
@@ -1196,6 +1339,7 @@
             }
         });
 
+        // Фильтруем список до отрисовки: пользователь видит только совместимые с текущей сборкой детали.
         async function loadParts(category) {
             currentCategory = category;
             document.querySelectorAll('.tabs span').forEach(el => el.classList.remove('active'));
@@ -1415,7 +1559,11 @@
         // Загружаем корзину при первом открытии сайта
         loadCartData();
 
-     function updateTotalPrice() {
+        /*
+           Стоимость рассчитывается из состояния сборки, а не накапливается по кликам.
+           Это защищает итоговую сумму от двойного учёта при повторной окраске одной детали.
+        */
+        function updateTotalPrice() {
             let total = 0;
             let replaced = { case: false, frame: false, keycaps: false };
             let customAdded = 0;
