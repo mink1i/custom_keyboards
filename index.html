@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mink1i Customs - Конфигуратор клавиатур</title>
-    <!-- Два шрифта разделяют роли: Space Grotesk для заголовков, Manrope для интерфейса. -->
+    <!-- Два шрифта разделяют роли: Space Grotesk для заголовков, Manrope для интерфейса -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -425,12 +425,6 @@
             .cart-summary-column button { padding: 14px !important; }
         
         }
-
-        /*
-           Основные цвета и размеры собраны в одном месте.
-           Так проще менять внешний вид, а клавиатура остается главным элементом страницы.
-           Стили лежат здесь, потому что у проекта одна HTML-страница.
-        */
         :root {
             --ink: #090c12;
             --surface: #111722;
@@ -458,7 +452,7 @@
             font-family: 'Manrope', sans-serif;
         }
         .site-shell * { font-family: inherit; }
-        /* Иконки используют свой шрифт, поэтому общий шрифт интерфейса их не затрагивает. */
+        /* Иконки используют свой шрифт, поэтому общий шрифт интерфейса их не затрагивает */
         .site-shell .fa-solid, .site-shell .fa-regular, .site-shell .fa-brands {
             font-family: "Font Awesome 6 Free" !important;
             font-weight: 900;
@@ -467,7 +461,7 @@
             font-family: 'Space Grotesk', sans-serif;
         }
 
-        /* Шапка остается легкой и не отвлекает от содержимого страницы. */
+        /* Шапка остается легкой и не отвлекает от содержимого страницы */
         .site-header {
             padding: 22px clamp(24px, 5vw, 72px);
             border-bottom: 1px solid transparent;
@@ -526,7 +520,7 @@
         .preview-area { min-height: 540px; height: min(62vh, 620px); }
         .preview-area::before { content: '3D-ПРЕДПРОСМОТР'; position: absolute; top: 18px; left: 20px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.8px; pointer-events: none; }
         .controls-area { width: min(100%, 410px); padding: 22px; }
-        /* Шесть равных колонок помогают показать все названия вкладок целиком. */
+        /* Шесть равных колонок помогают показать все названия вкладок целиком */
         .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-bottom: 20px; padding-bottom: 12px; }
         .tabs span { min-width: 0; overflow: visible; text-overflow: clip; white-space: nowrap; padding: 0 2px 12px; font-size: 10px; letter-spacing: 0; text-align: center; }
         .tabs span.active { color: #dce8ff; border-bottom: 2px solid var(--accent); }
@@ -709,7 +703,7 @@
                         Сохранить в профиль
                     </button>
                     
-                    <!-- Кнопка Добавить в корзину... -->
+                    <!-- Кнопка добавляет текущую сборку в корзину -->
                     <button class="btn-accent" style="width: 100%; margin-top: 10px; padding: 14px; background: #22c55e; border: none; color: white; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#16a34a'" onmouseout="this.style.background='#22c55e'" onclick="addToCart()">
                         Добавить в корзину
                     </button>
@@ -800,18 +794,19 @@
         let currentBuild = { frame: null, case: null, pcb: null, switches: null, keycap: null };
         let currentSize = '100%'; 
         let currentCategory = 'frames'; 
-        // Кэш профиля нужен, чтобы повторно открыть или добавить сборку в корзину без нового запроса.
+        // Хранит сборки пользователя, чтобы повторно использовать их без запроса к серверу
         let profileBuilds = [];
 
-        // Управление меню
+        // Открывает или закрывает мобильное меню
         function toggleMobileMenu() {
             document.getElementById('menu-container').classList.toggle('active');
         }
+        // Закрывает мобильное меню
         function closeMobileMenu() {
             document.getElementById('menu-container').classList.remove('active');
         }
 
-        // Умная функция скрытия всех экранов
+        // Скрывает все основные экраны сайта
         function hideAllViews() {
             document.getElementById('main-view').style.display = 'none';
             document.getElementById('workspace').style.display = 'none';
@@ -821,7 +816,7 @@
             document.querySelectorAll('nav span, nav a').forEach(el => el.classList.remove('active'));
         }
 
-        // Навигация
+        // Открывает главную страницу
         function goHome() {
             closeMobileMenu();
             hideAllViews();
@@ -829,6 +824,7 @@
             document.getElementById('nav-home').classList.add('active');
         }
 
+        // Открывает страницу с описанием проекта
         function showAbout() {
             closeMobileMenu();
             hideAllViews();
@@ -836,6 +832,7 @@
             document.getElementById('nav-about').classList.add('active');
         }
 
+        // Открывает корзину и показывает добавленные товары
         function showCartView() {
             closeMobileMenu();
             hideAllViews(); 
@@ -914,7 +911,7 @@
             updateCartTotal();
         }
 
-        // Восстановление 3D-Моделей 
+        // Открывает конструктор и загружает список деталей
         function startConfigurator() {
             closeMobileMenu(); 
             hideAllViews();
@@ -932,7 +929,7 @@
             loadParts(currentCategory);
         }
 
-        // Выбор размера
+        // Меняет размер клавиатуры и сбрасывает несовместимые детали
         function changeSize(size, modelFile) {
             currentSize = size;
             
@@ -960,6 +957,7 @@
             loadParts(currentCategory);
         }
 
+        // Сохраняет выбранную деталь и обновляет 3D-модель
         function selectPart(category, part) {
             const key = category === 'cases' ? 'case' : category === 'switches' ? 'switches' : category.slice(0, -1);
             currentBuild[key] = part;
@@ -981,6 +979,7 @@
             loadParts(category);
         }
 
+        // Загружает и показывает профиль пользователя
        async function showProfile() {
             const userJSON = localStorage.getItem('user');
             if (!userJSON) return showCustomAlert('Доступ закрыт', 'Войдите в аккаунт.');
@@ -1096,6 +1095,7 @@
 
 
         // Добавление сборки из профиля в корзину
+        // Добавляет сохраненную сборку из профиля в корзину
         function addProfileBuildToCart(index) {
             const b = profileBuilds[index];
             const cartItem = {
@@ -1119,6 +1119,7 @@
             showToast('Сборка из профиля добавлена в корзину!');
         }
         
+        // Удаляет выбранную сохраненную сборку
         function deleteBuild(id) {
             showCustomConfirm('Удаление', 'Вы точно хотите удалить эту сборку из профиля?', async () => {
                 try {
@@ -1131,6 +1132,7 @@
             });
         }
 
+        // Загружает сохраненную сборку из профиля в конструктор
         async function loadBuildFromProfile(buildData) {
             startConfigurator();
             
@@ -1190,11 +1192,11 @@
         }
 
         /*
-           Применяем выбранные материалы после загрузки модели и после смены детали.
-           Материал клонируется перед изменением: в GLTF несколько объектов могут ссылаться
-           на один экземпляр, и без клонирования перекрасится больше деталей, чем выбрал пользователь.
+           Применяет выбранные материалы после загрузки модели и смены детали
+           Копия материала нужна, чтобы изменение одной детали не меняло остальные
         */
         
+        // Применяет цвета и материалы выбранных деталей к 3D-модели
         window.applyCurrentColors = function() {
             if (!window.keyboardModel) return;
 
@@ -1278,15 +1280,15 @@
             });
         };
 
-        // Переключение инструмента (Кисть / Ластик)
         let currentCustomTool = 'brush';
+        // Выбирает кисть или ластик для покраски модели
         function setCustomTool(tool) {
             currentCustomTool = tool;
             document.getElementById('tool-brush').className = tool === 'brush' ? 'btn-accent' : 'btn-outline';
             document.getElementById('tool-eraser').className = tool === 'eraser' ? 'btn-accent' : 'btn-outline';
         }
 
-        // Одинарный клик назначает активный материал, а двойной всегда работает как быстрый ластик.
+        // Одинарный клик красит выбранную деталь
         window.addEventListener('meshClicked', (e) => {
             const mesh = e.detail;
             if (currentCategory !== 'custom') return;
@@ -1340,7 +1342,7 @@
             }
         });
 
-        // Фильтруем список до отрисовки: пользователь видит только совместимые с текущей сборкой детали.
+        // Загружает детали выбранной категории и оставляет только совместимые варианты
         async function loadParts(category) {
             currentCategory = category;
             document.querySelectorAll('.tabs span').forEach(el => el.classList.remove('active'));
@@ -1380,7 +1382,7 @@
             } catch (error) { console.error(error); }
         }
 
-        // Открытие вкладки "Кастом"
+        // Открывает инструменты ручной покраски
         function loadCustomPaintTab() {
             currentCategory = 'custom';
             document.querySelectorAll('.tabs span').forEach(el => el.classList.remove('active'));
@@ -1392,6 +1394,7 @@
         }
 
         const originalLoadParts = loadParts;
+        // Возвращает обычный список деталей после выхода из режима покраски
         loadParts = async function(category) {
             // Прячем палитру, возвращаем обычный список
             document.getElementById('custom-paint-panel').style.display = 'none';
@@ -1401,7 +1404,7 @@
             await originalLoadParts(category);
         };
 
-        // Функция очистки: стирает кастомные рисунки и возвращает базовый цвет
+        // Убирает ручную покраску и возвращает обычные цвета
         function resetCustomPaint() {
             if (!window.keyboardModel) return;
             window.keyboardModel.traverse((child) => {
@@ -1412,7 +1415,7 @@
             window.applyCurrentColors(); // Перекрашиваем всё базовыми цветами
         }
 
-        // Полный сброс всей сборки
+        // Сбрасывает все детали и ручную покраску в текущей сборке
         function resetFullBuild() {
             // Вызываем наше кастомное окно подтверждения, чтобы защитить от мисскликов
             showCustomConfirm('Очистка конструктора', 'Вы уверены, что хотите полностью сбросить текущую сборку? Все выбранные детали и покраска будут удалены.', () => {
@@ -1441,6 +1444,7 @@
             });
         }
 
+        // Сохраняет текущую сборку в профиль пользователя
        async function saveBuild() {
             const userJSON = localStorage.getItem('user');
             if (!userJSON) return showCustomAlert('Ошибка', 'Войдите в аккаунт!');
@@ -1525,9 +1529,12 @@
         }
 
         let currentAuthMode = 'login'; 
+        // Открывает окно входа и регистрации
         function openModal() { document.getElementById('auth-modal').style.display = 'flex'; }
+        // Закрывает окно входа и регистрации
         function closeModal() { document.getElementById('auth-modal').style.display = 'none'; }
         
+        // Переключает форму между входом и регистрацией
         function switchTab(mode) {
             currentAuthMode = mode;
             document.getElementById('tab-login').classList.toggle('active', mode === 'login');
@@ -1535,23 +1542,24 @@
             document.getElementById('auth-submit-btn').innerText = mode === 'login' ? 'Войти' : 'Зарегистрироваться';
         }
 
-        // ОГИКА КОРЗИНЫ (С СОХРАНЕНИЕМ В LOCALSTORAGE) 
+        // Данные корзины хранятся в браузере отдельно для гостя и пользователя
         let cart = [];
         let hasCustomPaint = false; 
 
-        // Узнаем ключ корзины для текущего пользователя
+        // Возвращает ключ для корзины текущего пользователя
         function getCartKey() {
             const userJSON = localStorage.getItem('user');
             return userJSON ? 'mink1i_cart_' + JSON.parse(userJSON).id : 'mink1i_cart_guest';
         }
 
-        // Загружаем нужную корзину
+        // Загружает корзину пользователя из памяти браузера
         function loadCartData() {
             cart = JSON.parse(localStorage.getItem(getCartKey())) || [];
             const cartCounter = document.getElementById('cart-counter');
             if (cartCounter) cartCounter.innerText = cart.length;
         }
 
+        // Сохраняет корзину и обновляет счетчик в меню
         function saveCart() {
             localStorage.setItem(getCartKey(), JSON.stringify(cart));
             document.getElementById('cart-counter').innerText = cart.length; 
@@ -1561,8 +1569,8 @@
         loadCartData();
 
         /*
-           Стоимость рассчитывается из состояния сборки, а не накапливается по кликам.
-           Это защищает итоговую сумму от двойного учёта при повторной окраске одной детали.
+           Пересчитывает итоговую стоимость по выбранным деталям и ручной покраске
+           Так одна и та же деталь не попадает в сумму дважды
         */
         function updateTotalPrice() {
             let total = 0;
@@ -1605,6 +1613,7 @@
             return total;
         }
 
+        // Добавляет текущую сборку в корзину
         function addToCart() {
             //  ПРОВЕРКА ДЕТАЛЕЙ
             let customHas = { case: false, frame: false };
@@ -1699,6 +1708,7 @@
             `);
         }
 
+        // Очищает выбранные детали после смены пользователя
         function resetConfiguratorState() {
             currentBuild = { frame: null, case: null, pcb: null, switches: null, keycap: null };
             hasCustomPaint = false;
@@ -1706,6 +1716,7 @@
             updateTotalPrice();
         }
 
+        // Отправляет данные для входа или регистрации
         async function submitAuth() {
             const username = document.getElementById('auth-login').value;
             const password = document.getElementById('auth-pass').value;
@@ -1745,6 +1756,7 @@
             }
         }
 
+        // Выходит из профиля и возвращает гостевую корзину
         function logout() { 
             localStorage.removeItem('user'); 
             
@@ -1756,12 +1768,14 @@
             goHome(); 
         }
 
+        // Выбирает или снимает выбор со всех товаров в корзине
         function toggleAllCartItems(isChecked) {
             cart.forEach(item => item.selected = isChecked);
             saveCart();
             showCartView();
         }
 
+        // Удаляет товар из корзины по его номеру
         function deleteCartItem(index) {
             cart.splice(index, 1); // Удаляем 1 элемент по индексу
             saveCart();
@@ -1769,6 +1783,7 @@
             showToast('Товар удален из корзины');
         }
 
+        // Оформляет выбранные товары и сохраняет их в истории заказов
         function confirmOrder() {
             const userJSON = localStorage.getItem('user');
             const user = userJSON ? JSON.parse(userJSON) : { username: 'GUEST' };
@@ -1781,7 +1796,7 @@
             //Считаем сколько заказов УЖЕ БЫЛО у этого пользователя
             const userOrdersCount = orders.filter(o => o.id.startsWith(user.username.toUpperCase() + '_')).length;
             
-            // Генерируем номер по порядку: ИМЯ_1, ИМЯ_2, ...
+            // Генерируем номер по порядку: ИМЯ_1, ИМЯ_2 и далее
             const orderId = user.username.toUpperCase() + '_' + (userOrdersCount + 1);
             
             const sum = selectedItems.reduce((acc, item) => acc + item.price, 0);
@@ -1799,7 +1814,7 @@
             });
         }
 
-        // Загрузка товара из корзины в Конфигуратор
+        // Загружает товар из корзины обратно в конструктор
         function loadBuildFromCart(index) {
             const item = cart[index];
             startConfigurator();
@@ -1845,12 +1860,14 @@
             }, 800);
         }
 
+        // Меняет выбор одного товара в корзине
         function toggleCartItem(index) {
             cart[index].selected = !cart[index].selected;
             saveCart(); 
             showCartView(); 
         }
 
+        // Считает сумму и число выбранных товаров
         function updateCartTotal() {
             let sum = 0; let count = 0;
             cart.forEach(item => {
@@ -1864,6 +1881,7 @@
             if (document.getElementById('checkout-total-sum')) document.getElementById('checkout-total-sum').innerText = sum + ' ₽';
         }
 
+        // Открывает окно оформления выбранных товаров
         function checkout() {
             const hasSelected = cart.some(item => item.selected);
             if (!hasSelected) return showCustomAlert('Внимание', 'Выберите хотя бы один товар для оформления!');
@@ -1874,14 +1892,17 @@
             document.getElementById('checkout-modal').style.display = 'flex';
         }
 
+        // Закрывает окно оформления заказа
         function closeCheckout() {
             document.getElementById('checkout-modal').style.display = 'none';
         }
 
+        // Показывает или скрывает QR-код для оплаты
         function toggleQR(show) {
             document.getElementById('sbp-qr-block').style.display = show ? 'block' : 'none';
         }
 
+        // Показывает короткое уведомление в правом нижнем углу
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -1900,6 +1921,7 @@
             }, 3000);
         }
 
+        // Показывает простое окно с сообщением
         function showCustomAlert(title, text, onOk = null) {
             document.getElementById('custom-modal').style.display = 'flex';
             document.getElementById('modal-title').innerText = title;
@@ -1914,6 +1936,7 @@
             };
         }
 
+        // Показывает окно, где нужно подтвердить действие
         function showCustomConfirm(title, text, onConfirm) {
             document.getElementById('custom-modal').style.display = 'flex';
             document.getElementById('modal-title').innerText = title;
@@ -1929,7 +1952,7 @@
             };
         }
 
-        //Окно с полем ввода (замена стандартному prompt)
+        // Показывает окно для ввода названия сборки
         function showCustomPrompt(title, text, defaultValue, onConfirm) {
             document.getElementById('custom-modal').style.display = 'flex';
             document.getElementById('modal-title').innerText = title;
@@ -1952,6 +1975,7 @@
             };
         }
 
+        // Меняет кнопки в шапке в зависимости от входа пользователя
         function checkLogin() {
             const userJSON = localStorage.getItem('user');
             if (userJSON) {
